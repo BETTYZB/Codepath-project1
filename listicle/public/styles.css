@@ -1,0 +1,131 @@
+/* COOL CARDS */
+.cool-card {
+  padding: 0;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  background: rgba(255, 255, 255, 0.04);
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.cool-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+}
+
+.card-media {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+}
+
+.card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1);
+  transition: transform 260ms ease;
+}
+
+.cool-card:hover .card-media img {
+  transform: scale(1.06);
+}
+
+.card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.55),
+    rgba(0, 0, 0, 0.05)
+  );
+  opacity: 0.9;
+  transition: opacity 220ms ease;
+}
+
+.cool-card:hover .card-overlay {
+  opacity: 1;
+}
+
+/* Hover-only button */
+.hover-btn {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+
+.cool-card:hover .hover-btn {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* Card text */
+.cool-body {
+  padding: 1rem 1rem 1.1rem;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.card-location {
+  margin: 0;
+  opacity: 0.8;
+  font-size: 0.95rem;
+}
+
+.stars {
+  margin-top: 0.25rem;
+  font-size: 1.2rem;
+  letter-spacing: 2px;
+  line-height: 1;
+}
+/* HERO MUST TAKE FULL SCREEN */
+.hero {
+  position: relative;
+  min-height: 100vh;   /* ✅ this is the key */
+  display: grid;
+  place-items: center;
+  background-image: url("https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=2000&q=80");
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+  margin: 0;           /*  prevents weird spacing */
+  padding: 0;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 12, 28, 0.72);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* SECOND SECTION STARTS AFTER HERO */
+.spots-section {
+  padding: 3rem 0;     /*  gives space so it feels like a new page */
+}
+
+/* keep your grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.2rem;
+}
